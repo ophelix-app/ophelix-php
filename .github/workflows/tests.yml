@@ -1,0 +1,24 @@
+# Les tests du dépôt public ophelix/ophelix-php. Dans le dépôt d'Ophelix, ce fichier dort : seul
+# le miroir, dont il devient la racine, le lance.
+name: tests
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        php: ['8.2', '8.3', '8.4', '8.5']
+    steps:
+      - uses: actions/checkout@v4
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: ${{ matrix.php }}
+          coverage: none
+      - run: composer update --no-interaction --prefer-dist
+      - run: ./vendor/bin/pint --test
+      - run: ./vendor/bin/phpstan analyse --no-progress
+      - run: ./vendor/bin/phpunit --testsuite unit

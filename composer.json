@@ -1,0 +1,53 @@
+{
+    "name": "ophelix/ophelix-php",
+    "description": "Bibliothèque PHP officielle de l'API Ophelix : facturation de l'Assurance Maladie.",
+    "type": "library",
+    "keywords": ["ophelix", "fse", "sesam-vitale", "assurance-maladie", "api"],
+    "homepage": "https://docs.ophelix.fr/guides/bibliotheques",
+    "license": "MIT",
+    "authors": [
+        {
+            "name": "Lunify SAS",
+            "homepage": "https://ophelix.fr"
+        }
+    ],
+    "support": {
+        "docs": "https://docs.ophelix.fr/guides/bibliotheques",
+        "issues": "https://github.com/lunifyfr/ophelix-php/issues",
+        "source": "https://github.com/lunifyfr/ophelix-php"
+    },
+    "require": {
+        "php": "^8.2",
+        "ext-json": "*",
+        "guzzlehttp/guzzle": "^7.8",
+        "psr/http-client": "^1.0",
+        "psr/http-factory": "^1.0",
+        "psr/http-message": "^1.1 || ^2.0"
+    },
+    "require-dev": {
+        "laravel/pint": "^1.18",
+        "phpstan/phpstan": "^2.1",
+        "phpunit/phpunit": "^11.5"
+    },
+    "autoload": {
+        "psr-4": {
+            "Ophelix\\": "src/"
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "Ophelix\\Tests\\": "tests/"
+        }
+    },
+    "scripts": {
+        "lint": "pint --test",
+        "format": "pint",
+        "analyse": "phpstan analyse --no-progress",
+        "test": "phpunit --testsuite unit",
+        "test:integration": "phpunit --testsuite integration"
+    },
+    "config": {
+        "sort-packages": true
+    },
+    "minimum-stability": "stable"
+}

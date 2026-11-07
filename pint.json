@@ -1,0 +1,9 @@
+{
+    "preset": "per",
+    "exclude": [
+        "src/Generated",
+        "src/Service",
+        "src/Resources",
+        "src/Enums"
+    ]
+}
