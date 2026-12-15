@@ -16,7 +16,8 @@ class ClaimsService extends AbstractService
     /**
      * Créer une facture de test.
      *
-     * Lit deux cartes du simulateur et ouvre un brouillon avec une prestation fictive.
+     * Lit deux cartes du simulateur et ouvre un brouillon avec une prestation fictive, en tiers payant
+     * sur la part obligatoire.
      *
      * `POST /v1/test-helpers/claims`
      *
@@ -39,7 +40,7 @@ class ClaimsService extends AbstractService
      *
      * `POST /v1/test-helpers/claims/{claim}/returns`
      *
-     * @param array{scenario: 'arl_positive'|'arl_negative'|'payment'|'partial_payment'|'rejection'|'line_rejection'|'complementary_rejection'|'deferred'|'regularization'} $params
+     * @param array{scenario: 'arl_positive'|'arl_negative'|'payment'|'partial_payment'|'rejection'|'line_rejection'|'complementary_rejection'|'fund_rejection_insurer_payment'|'deferred'|'regularization'} $params
      * @param RequestOptions $opts
      *
      * @return \Ophelix\Resources\Claim

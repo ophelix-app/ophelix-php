@@ -9,7 +9,7 @@ use Ophelix\OphelixObject;
 /**
  * @internal Ce que partagent les services générés.
  *
- * @phpstan-type RequestOptions array{idempotency_key?: string, api_version?: string, max_retries?: int}
+ * @phpstan-type RequestOptions array{idempotency_key?: string, api_version?: string, language?: string, workstation_proof?: string, max_retries?: int}
  */
 abstract class AbstractService
 {
@@ -49,6 +49,25 @@ abstract class AbstractService
         };
 
         return $fetch($params);
+    }
+
+    /**
+     * Une action qui rend une liste, comme `batches->send()` : elle garde sa méthode et son corps,
+     * et rend la seule page reçue, qu'un `foreach` lit sans en demander d'autre.
+     *
+     * @template T of OphelixObject
+     *
+     * @param array<string, mixed> $params
+     * @param RequestOptions $opts
+     * @param class-string<T> $class
+     *
+     * @return Collection<T>
+     */
+    protected function requestPage(string $method, string $path, array $params, array $opts, string $class): Collection
+    {
+        $response = $this->requestor->request($method, $path, $params, $opts);
+
+        return Converter::collection($response->json ?? [], $class, $response);
     }
 
     /** Un chemin dont chaque identifiant est vérifié et encodé. */

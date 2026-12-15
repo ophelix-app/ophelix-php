@@ -13,7 +13,7 @@ use Ophelix\OphelixObject;
  * @property-read 'remittance' $object
  * @property-read string $norm La référence NOEMIE du fichier : `580`.
  * @property-read string|null $emitter L'organisme qui a émis le fichier, tel que l'entité 000 le nomme.
- * @property-read 'file'|'simulator' $source
+ * @property-read 'file'|'simulator'|'mailbox' $source
  * @property-read string|null $file_name
  * @property-read int $return_count Les retours du fichier : un par facture, paiement ponctuel ou retenue.
  * @property-read int $matched_count Les retours rapprochés d'une facture.

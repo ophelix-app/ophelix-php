@@ -21,7 +21,7 @@ class RejectionsService extends AbstractService
      *
      * `GET /v1/rejections`
      *
-     * @param array{claim?: string|\Ophelix\Resources\Claim, remittance?: string|\Ophelix\Resources\Remittance, matched?: 'true'|'false', type?: 'liquidation'|'regularization'|'one_off_payment'|'one_off_deduction'|\Ophelix\Enums\PaymentType, status?: 'rejected'|'deferred'|\Ophelix\Enums\RejectionStatus, limit?: int, starting_after?: string, ending_before?: string, expand?: list<string>} $params
+     * @param array{claim?: string|\Ophelix\Resources\Claim, practitioner?: string|\Ophelix\Resources\Practitioner, remittance?: string|\Ophelix\Resources\Remittance, payout?: string|\Ophelix\Resources\Payout, matched?: 'true'|'false', type?: 'liquidation'|'regularization'|'one_off_payment'|'one_off_deduction'|\Ophelix\Enums\PaymentType, status?: 'rejected'|'deferred'|\Ophelix\Enums\RejectionStatus, limit?: int, starting_after?: string, ending_before?: string, expand?: list<string>} $params
      * @param RequestOptions $opts
      *
      * @return \Ophelix\Collection<\Ophelix\Resources\Rejection>

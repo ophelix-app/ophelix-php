@@ -65,7 +65,11 @@ final class GettingStartedTest extends TestCase
         $this->assertSame('ready', $this->ophelix->claims->finalize($claim->id)->status);
         $this->assertSame('secured', $this->ophelix->claims->secure($claim->id)->status);
 
+        // Le simulateur fait partir la facture dans son lot, puis l'acquitte : l'envoi est l'affaire du moteur.
         $this->ophelix->testHelpers->claims->simulateReturn($claim->id, ['scenario' => 'arl_positive']);
+        $batch = $this->ophelix->claims->retrieve($claim->id)->batch;
+        $this->assertIsString($batch);
+        $this->assertStringStartsWith('bat_', $batch);
         $paid = $this->ophelix->testHelpers->claims->simulateReturn($claim->id, ['scenario' => 'payment']);
         $this->assertSame('paid', $paid->status);
         // Sans part obligatoire calculée, la caisse simulée règle le total facturé.

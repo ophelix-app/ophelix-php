@@ -20,7 +20,7 @@ class BatchesService extends AbstractService
      *
      * `GET /v1/batches`
      *
-     * @param array{status?: 'created'|'sent'|'acknowledged'|'failed'|\Ophelix\Enums\BatchStatus, practitioner?: string|\Ophelix\Resources\Practitioner, transmission?: string|\Ophelix\Resources\Transmission, fund?: string, number?: string, 'created[gte]'?: int, 'created[lte]'?: int, limit?: int, starting_after?: string, ending_before?: string, expand?: list<string>} $params
+     * @param array{status?: 'created'|'sent'|'acknowledged'|'failed'|\Ophelix\Enums\BatchStatus, practitioner?: string|\Ophelix\Resources\Practitioner, transmission?: string, fund?: string, number?: string, site?: string|\Ophelix\Resources\Site, 'created[gte]'?: int, 'created[lte]'?: int, limit?: int, starting_after?: string, ending_before?: string, expand?: list<string>} $params
      * @param RequestOptions $opts
      *
      * @return \Ophelix\Collection<\Ophelix\Resources\Batch>
@@ -69,33 +69,35 @@ class BatchesService extends AbstractService
     }
 
     /**
-     * Envoyer maintenant.
+     * Modifier les métadonnées d'un lot.
      *
-     * Met en lots et envoie tout de suite les factures sécurisées qui attendent, sans attendre l'heure
-     * d'envoi. Le moteur réel n'est pas encore raccordé : 503 en production.
+     * Un lot se forme et part sans vous : seules ses métadonnées changent, à tout état. Les paires
+     * envoyées fusionnent avec celles qu'il a ; une valeur vide efface sa clé, `metadata` vide efface
+     * tout.
      *
-     * `POST /v1/batches/send`
+     * `PATCH /v1/batches/{batch}`
      *
-     * @param array{practitioner?: string|\Ophelix\Resources\Practitioner} $params
+     * @param array{metadata: array<string, string>|null} $params
      * @param RequestOptions $opts
      *
-     * @return \Ophelix\Collection<\Ophelix\Resources\Batch>
+     * @return \Ophelix\Resources\Batch
      *
      * @throws \Ophelix\Exception\ExceptionInterface
      */
-    public function send(array $params = [], array $opts = []): \Ophelix\Collection
+    public function update(string $batch, array $params, array $opts = []): \Ophelix\Resources\Batch
     {
-        return $this->requestCollection('/v1/batches/send', $params, $opts, \Ophelix\Resources\Batch::class);
+        return $this->request('patch', $this->buildPath('/v1/batches/%s', $batch), $params, $opts, \Ophelix\Resources\Batch::class);
     }
 
     /**
-     * Reconstituer un lot refusé.
+     * Traiter un lot à la main.
      *
-     * Après un accusé négatif, forme un nouveau lot avec les mêmes factures, sauf celle que l'accusé
-     * désigne, déjà rejetée. Le nouveau lot part au prochain envoi. Un lot reconstitué ne se
-     * reconstitue pas : ses factures se traitent à la main.
+     * Pour un lot en échec qu'on ne reconstitue pas, ou qui ne peut plus repartir : fichier renvoyé
+     * une fois et jamais arrivé, lot resté en attente au-delà du délai, lot reconstitué refusé. Ses
+     * factures encore transmises passent à `rejected` : chacune se refait sous un nouveau numéro, ou
+     * se double d'un duplicata papier. Le lot ne se reconstitue plus.
      *
-     * `POST /v1/batches/{batch}/rebuild`
+     * `POST /v1/batches/{batch}/handle_manually`
      *
      * @param array<string, mixed> $params
      * @param RequestOptions $opts
@@ -104,8 +106,8 @@ class BatchesService extends AbstractService
      *
      * @throws \Ophelix\Exception\ExceptionInterface
      */
-    public function rebuild(string $batch, array $params = [], array $opts = []): \Ophelix\Resources\Batch
+    public function handleManually(string $batch, array $params = [], array $opts = []): \Ophelix\Resources\Batch
     {
-        return $this->request('post', $this->buildPath('/v1/batches/%s/rebuild', $batch), $params, $opts, \Ophelix\Resources\Batch::class);
+        return $this->request('post', $this->buildPath('/v1/batches/%s/handle_manually', $batch), $params, $opts, \Ophelix\Resources\Batch::class);
     }
 }

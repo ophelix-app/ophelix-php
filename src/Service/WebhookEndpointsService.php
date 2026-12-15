@@ -37,7 +37,7 @@ class WebhookEndpointsService extends AbstractService
      *
      * `POST /v1/webhook-endpoints`
      *
-     * @param array{url: string, description?: string|null, enabled_events: list<string>, status?: 'enabled'|'disabled'|\Ophelix\Enums\WebhookEndpointStatus} $params
+     * @param array{url: string, description?: string|null, enabled_events: list<string>, metadata?: array<string, string>|null, status?: 'enabled'|'disabled'|\Ophelix\Enums\WebhookEndpointStatus} $params
      * @param RequestOptions $opts
      *
      * @return \Ophelix\Resources\WebhookEndpoint
@@ -73,7 +73,7 @@ class WebhookEndpointsService extends AbstractService
      *
      * `PATCH /v1/webhook-endpoints/{webhookEndpoint}`
      *
-     * @param array{url?: string, description?: string|null, enabled_events?: list<string>, status?: 'enabled'|'disabled'|\Ophelix\Enums\WebhookEndpointStatus} $params
+     * @param array{url?: string, description?: string|null, enabled_events?: list<string>, status?: 'enabled'|'disabled'|\Ophelix\Enums\WebhookEndpointStatus, metadata?: array<string, string>|null} $params
      * @param RequestOptions $opts
      *
      * @return \Ophelix\Resources\WebhookEndpoint

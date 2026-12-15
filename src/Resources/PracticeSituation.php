@@ -19,12 +19,14 @@ use Ophelix\OphelixObject;
  * @property-read string|null $structure_identifier_type
  * @property-read string|null $structure_identifier
  * @property-read string|null $structure_name
+ * @property-read string|null $site Le site de la situation, `site_…` : celui dont le numéro de structure est celui de la carte, ou celui qu'on lui a choisi si la carte n'en nomme pas. Null hors de tout site.
  * @property-read string|null $billing_number
  * @property-read string|null $billing_key
  * @property-read string|null $replacement_number
  * @property-read string|null $replacement_key
  * @property-read string|null $convention_code
  * @property-read string|null $specialty_code
+ * @property-read 'physician'|'dentist'|'midwife'|'nurse'|'physiotherapist'|'podiatrist'|'speech_therapist'|'orthoptist'|'laboratory'|'pharmacy'|'supplier'|'psychologist'|null $profession
  * @property-read string|null $price_zone_code
  * @property-read string|null $ik_zone_code
  * @property-read list<string> $approval_codes

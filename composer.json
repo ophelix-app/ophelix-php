@@ -7,19 +7,19 @@
     "license": "MIT",
     "authors": [
         {
-            "name": "Lunify SAS",
+            "name": "Ophelix",
             "homepage": "https://ophelix.fr"
         }
     ],
     "support": {
         "docs": "https://docs.ophelix.fr/guides/bibliotheques",
-        "issues": "https://github.com/lunifyfr/ophelix-php/issues",
-        "source": "https://github.com/lunifyfr/ophelix-php"
+        "issues": "https://github.com/ophelix-app/ophelix-php/issues",
+        "source": "https://github.com/ophelix-app/ophelix-php"
     },
     "require": {
         "php": "^8.2",
         "ext-json": "*",
-        "guzzlehttp/guzzle": "^7.8",
+        "guzzlehttp/guzzle": "^7.17.4",
         "psr/http-client": "^1.0",
         "psr/http-factory": "^1.0",
         "psr/http-message": "^1.1 || ^2.0"

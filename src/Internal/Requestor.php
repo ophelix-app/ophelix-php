@@ -35,6 +35,7 @@ final class Requestor
         private readonly StreamFactoryInterface $streamFactory,
         private readonly string $userAgent,
         private readonly \Closure $sleep,
+        private readonly ?string $language = null,
     ) {}
 
     /**
@@ -59,11 +60,20 @@ final class Requestor
                 ->withHeader('Accept', 'application/json')
                 ->withHeader('Ophelix-Version', $opts['api_version'] ?? $this->apiVersion)
                 ->withHeader('User-Agent', $this->userAgent);
+            // Sans langue choisie, l'en-tête ne part pas : l'API répond en français.
+            $language = $opts['language'] ?? $this->language;
+            if ($language !== null) {
+                $request = $request->withHeader('Accept-Language', $language);
+            }
             if ($body !== null) {
                 $request = $request->withHeader('Content-Type', 'application/json')->withBody($this->streamFactory->createStream($body));
             }
             if ($idempotencyKey !== null) {
                 $request = $request->withHeader('Idempotency-Key', $idempotencyKey);
+            }
+            // La preuve du poste d'où part la demande, pour lire, signer ou confier une carte relayée.
+            if (isset($opts['workstation_proof'])) {
+                $request = $request->withHeader('Ophelix-Workstation-Proof', $opts['workstation_proof']);
             }
 
             try {

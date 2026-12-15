@@ -5,6 +5,7 @@
 namespace Ophelix\Service;
 
 use Ophelix\Internal\AbstractService;
+use Ophelix\Internal\Requestor;
 
 /**
  * Les routes `practitioners` de l'API.
@@ -13,12 +14,20 @@ use Ophelix\Internal\AbstractService;
  */
 class PractitionersService extends AbstractService
 {
+    public readonly \Ophelix\Service\Practitioners\SituationsService $situations;
+
+    public function __construct(Requestor $requestor)
+    {
+        parent::__construct($requestor);
+        $this->situations = new \Ophelix\Service\Practitioners\SituationsService($requestor);
+    }
+
     /**
      * Lister les praticiens.
      *
      * `GET /v1/practitioners`
      *
-     * @param array{status?: 'incomplete'|'ready'|'suspended'|\Ophelix\Enums\PractitionerStatus, profession?: string, fund?: string, limit?: int, starting_after?: string, ending_before?: string, expand?: list<string>} $params
+     * @param array{status?: 'incomplete'|'ready'|'suspended'|\Ophelix\Enums\PractitionerStatus, profession?: string, fund?: string, site?: string|\Ophelix\Resources\Site, limit?: int, starting_after?: string, ending_before?: string, expand?: list<string>} $params
      * @param RequestOptions $opts
      *
      * @return \Ophelix\Collection<\Ophelix\Resources\Practitioner>
@@ -38,7 +47,7 @@ class PractitionersService extends AbstractService
      *
      * `POST /v1/practitioners`
      *
-     * @param array{card: string} $params
+     * @param array{card: string, prompt?: bool|null, metadata?: array<string, string>|null} $params
      * @param RequestOptions $opts
      *
      * @return \Ophelix\Resources\Practitioner
@@ -74,7 +83,7 @@ class PractitionersService extends AbstractService
      *
      * `PATCH /v1/practitioners/{practitioner}`
      *
-     * @param array{batch_cutoff: string|null} $params
+     * @param array{batch_cutoff: string|null, metadata?: array<string, string>|null} $params
      * @param RequestOptions $opts
      *
      * @return \Ophelix\Resources\Practitioner

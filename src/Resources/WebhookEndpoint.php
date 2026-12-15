@@ -16,6 +16,7 @@ use Ophelix\OphelixObject;
  * @property-read list<string> $enabled_events
  * @property-read 'enabled'|'disabled' $status
  * @property-read bool $livemode
+ * @property-read array<string, string> $metadata Vos métadonnées : les paires clé-valeur que vous avez posées, `{}` sans elles.
  * @property-read int|null $disabled_at
  * @property-read int|null $created
  * @property-read string|null $secret Le secret de signature. Il n'apparaît qu'à la création et au renouvellement.

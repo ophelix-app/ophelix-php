@@ -28,6 +28,7 @@ use Ophelix\OphelixObject;
  * @property-read int|null $refused_at
  * @property-read int|null $canceled_at
  * @property-read bool $livemode
+ * @property-read array<string, string> $metadata Vos métadonnées : les paires clé-valeur que vous avez posées, `{}` sans elles.
  * @property-read int|null $created
  */
 class PriorAgreement extends OphelixObject

@@ -39,7 +39,7 @@ class WorkstationActionsService extends AbstractService
      *
      * `POST /v1/workstation-actions`
      *
-     * @param array{workstation: string|\Ophelix\Resources\Workstation, type: 'read_vitale'|'read_cps'|'secure_claim'|\Ophelix\Enums\WorkstationActionType, scenario?: string|null, claim?: string|\Ophelix\Resources\Claim} $params
+     * @param array{workstation: string|\Ophelix\Resources\Workstation, type: 'read_vitale'|'read_cps'|'secure_claim'|\Ophelix\Enums\WorkstationActionType, scenario?: string|null, claim?: string|\Ophelix\Resources\Claim, metadata?: array<string, string>|null} $params
      * @param RequestOptions $opts
      *
      * @return \Ophelix\Resources\WorkstationAction

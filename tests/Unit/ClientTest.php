@@ -84,6 +84,40 @@ final class ClientTest extends TestCase
         $this->assertSame('2027-01-01', $request->getHeaderLine('Ophelix-Version'));
     }
 
+    public function test_la_preuve_de_poste_part_dans_son_en_tete_quand_l_appel_la_donne(): void
+    {
+        $http = new FakeHttpClient(
+            FakeHttpClient::json(200, FakeHttpClient::claim('clm_1', 'ready')),
+            FakeHttpClient::json(200, FakeHttpClient::claim('clm_1', 'ready')),
+        );
+        $client = $this->client($http);
+
+        $client->claims->finalize('clm_1', [], ['workstation_proof' => 'wac_preuve']);
+        $client->claims->finalize('clm_1');
+
+        $this->assertSame('wac_preuve', $http->requests[0]->getHeaderLine('Ophelix-Workstation-Proof'));
+        $this->assertFalse($http->requests[1]->hasHeader('Ophelix-Workstation-Proof'));
+    }
+
+    public function test_la_langue_du_client_ou_de_l_appel_part_dans_accept_language(): void
+    {
+        $http = new FakeHttpClient(
+            FakeHttpClient::json(200, FakeHttpClient::claim('clm_1')),
+            FakeHttpClient::json(200, FakeHttpClient::claim('clm_1')),
+            FakeHttpClient::json(200, FakeHttpClient::claim('clm_1')),
+        );
+
+        $this->client($http)->claims->retrieve('clm_1');
+        $english = $this->client($http, ['language' => 'en']);
+        $english->claims->retrieve('clm_1');
+        $english->claims->retrieve('clm_1', [], ['language' => 'fr']);
+
+        $this->assertFalse($http->requests[0]->hasHeader('Accept-Language'));
+        $this->assertSame('en', $http->requests[1]->getHeaderLine('Accept-Language'));
+        $this->assertSame('fr', $http->requests[2]->getHeaderLine('Accept-Language'));
+        $this->assertSame(['fr', 'en'], OphelixClient::LANGUAGES);
+    }
+
     public function test_les_routes_imbriquees_suivent_leur_chemin(): void
     {
         $http = new FakeHttpClient(
@@ -183,4 +217,5 @@ final class ClientTest extends TestCase
         $this->assertInstanceOf(\Ophelix\Resources\Ping::class, $ping);
         $this->assertSame('/v1/ping', $http->requests[0]->getUri()->getPath());
     }
+
 }

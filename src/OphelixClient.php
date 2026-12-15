@@ -22,6 +22,7 @@ use Psr\Http\Message\StreamFactoryInterface;
  *
  * @phpstan-type ClientOptions array{
  *     api_version?: string,
+ *     language?: string,
  *     base_url?: string,
  *     max_retries?: int,
  *     timeout?: float,
@@ -33,7 +34,7 @@ use Psr\Http\Message\StreamFactoryInterface;
  */
 class OphelixClient extends ClientServices
 {
-    public const VERSION = '0.1.0';
+    public const VERSION = '0.2.0';
 
     public const DEFAULT_BASE_URL = 'https://api.ophelix.fr';
 
@@ -46,6 +47,7 @@ class OphelixClient extends ClientServices
     /**
      * @param ClientOptions $options
      *                               - `api_version` : par défaut, celle que cette version de la bibliothèque épingle ;
+     *                               - `language` : la langue des messages d'erreur, `fr` ou `en`, envoyée dans `Accept-Language` ; sans elle, l'API répond en français ;
      *                               - `base_url` : l'adresse de l'API, sans `/v1` ;
      *                               - `max_retries` : les reprises après un 429, un 5xx ou une coupure, 2 par défaut ;
      *                               - `timeout` : le délai d'une tentative, en secondes, 60 par défaut, pour le client Guzzle par défaut ;
@@ -68,6 +70,7 @@ class OphelixClient extends ClientServices
         $requestor = new Requestor(
             apiKey: $apiKey,
             apiVersion: $this->apiVersion,
+            language: $options['language'] ?? null,
             baseUrl: rtrim($options['base_url'] ?? self::DEFAULT_BASE_URL, '/'),
             maxRetries: $options['max_retries'] ?? 2,
             httpClient: $options['http_client'] ?? new GuzzleClient([

@@ -48,18 +48,21 @@ class WorkstationsService extends AbstractService
     }
 
     /**
-     * Renommer un poste.
+     * Modifier un poste.
+     *
+     * Le renommer, ou le ranger sous un site de la structure avec ses lecteurs (`site`, null pour l'en
+     * retirer). Un poste révoqué ne se range plus, ni sous un site archivé.
      *
      * `PATCH /v1/workstations/{workstation}`
      *
-     * @param array{name: string} $params
+     * @param array{name?: string, site?: string|null, update_channel?: 'stable'|'beta'|\Ophelix\Enums\UpdateChannel, metadata?: array<string, string>|null} $params
      * @param RequestOptions $opts
      *
      * @return \Ophelix\Resources\Workstation
      *
      * @throws \Ophelix\Exception\ExceptionInterface
      */
-    public function update(string $workstation, array $params, array $opts = []): \Ophelix\Resources\Workstation
+    public function update(string $workstation, array $params = [], array $opts = []): \Ophelix\Resources\Workstation
     {
         return $this->request('patch', $this->buildPath('/v1/workstations/%s', $workstation), $params, $opts, \Ophelix\Resources\Workstation::class);
     }

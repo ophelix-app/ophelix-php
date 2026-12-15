@@ -11,7 +11,7 @@ use Ophelix\OphelixObject;
  *
  * @property-read 'simulated_card_read' $object
  * @property-read mixed $card_type
- * @property-read string $engine
+ * @property-read 'simulator' $engine
  * @property-read array<string, mixed> $card
  */
 class CardRead extends OphelixObject

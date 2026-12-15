@@ -8,4 +8,5 @@ enum ReturnSource: string
 {
     case File = 'file';
     case Simulator = 'simulator';
+    case Mailbox = 'mailbox';
 }

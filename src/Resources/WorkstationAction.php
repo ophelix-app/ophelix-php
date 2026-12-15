@@ -13,7 +13,7 @@ use Ophelix\OphelixObject;
  * @property-read 'workstation_action' $object
  * @property-read 'read_vitale'|'read_cps'|'secure_claim' $type
  * @property-read 'pending'|'in_progress'|'succeeded'|'failed'|'canceled'|'expired' $status `pending` tant que l'agent ne l'a pas prise, `in_progress` pendant la lecture, puis `succeeded`, `failed`, `canceled`, ou `expired` si personne ne l'a prise à temps.
- * @property-read string|null $workstation
+ * @property-read string $workstation
  * @property-read string|null $browser_session La session de la page qui l'a demandée, vide si c'est un serveur.
  * @property-read string|null $scenario Le scénario du simulateur, en mode test. Sans lui, `vitale_ok` ou `cps_doctor`.
  * @property-read string|null $claim La facture à sécuriser, pour `secure_claim`.
@@ -25,6 +25,7 @@ use Ophelix\OphelixObject;
  * @property-read int|null $completed_at
  * @property-read int|null $created
  * @property-read bool $livemode
+ * @property-read array<string, string> $metadata Vos métadonnées : les paires clé-valeur que vous avez posées, `{}` sans elles.
  */
 class WorkstationAction extends OphelixObject
 {

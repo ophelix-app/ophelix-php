@@ -38,7 +38,7 @@ class PriorAgreementsService extends AbstractService
      *
      * `POST /v1/prior-agreements`
      *
-     * @param array{quote?: string|\Ophelix\Resources\Quote, practitioner?: string|\Ophelix\Resources\Practitioner, patient?: string|\Ophelix\Resources\Patient, lines?: list<array{nomenclature: 'ngap'|'ccam'|'lpp'|'biology'|'medication'|\Ophelix\Enums\ClaimLineNomenclature, code: string, quantity?: int, coefficient?: int|float}>, urgent?: bool} $params
+     * @param array{quote?: string|\Ophelix\Resources\Quote, practitioner?: string|\Ophelix\Resources\Practitioner, patient?: string|\Ophelix\Resources\Patient, lines?: list<array{nomenclature: 'ngap'|'ccam'|'lpp'|'biology'|'medication'|\Ophelix\Enums\ClaimLineNomenclature, code: string, quantity?: int, coefficient?: int|float}>, urgent?: bool, metadata?: array<string, string>|null} $params
      * @param RequestOptions $opts
      *
      * @return \Ophelix\Resources\PriorAgreement

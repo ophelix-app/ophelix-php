@@ -18,7 +18,7 @@ use Ophelix\OphelixObject;
  * @property-read array{name: string|null, platform: string|null, os_version: string|null, version: string|null, status: 'up_to_date'|'update_available'|'outdated'|null, minimum_version: string, latest_version: string}|null $agent Ce que l'agent a dit de lui en présentant le code. Vide avant.
  * @property-read string|null $current_organization L'organisation que le poste quitterait, tant que `stage` vaut `already_paired`.
  * @property-read int|null $expires_at
- * @property-read string|null $workstation Le poste appairé par ce code : son identifiant, ou l'objet par `expand[]=workstation`.
+ * @property-read \Ophelix\Resources\Workstation|string|null $workstation Le poste appairé par ce code : son identifiant, ou l'objet par `expand[]=workstation`.
  * @property-read int|null $created
  * @property-read bool $livemode
  */

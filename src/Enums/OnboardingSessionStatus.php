@@ -4,8 +4,9 @@
 
 namespace Ophelix\Enums;
 
-enum AcknowledgmentResult: string
+enum OnboardingSessionStatus: string
 {
-    case Positive = 'positive';
-    case Negative = 'negative';
+    case Open = 'open';
+    case Complete = 'complete';
+    case Expired = 'expired';
 }

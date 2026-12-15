@@ -27,7 +27,7 @@ use Ophelix\OphelixObject;
  * @property-read int|null $base_amount_cents La base de remboursement estimée, en centimes.
  * @property-read int|null $amo_amount_cents La part obligatoire estimée, en centimes. Null : pas encore calculable, par exemple sans code situation.
  * @property-read int|null $amc_amount_cents La part complémentaire estimée, en centimes. Zéro sans part complémentaire, null quand elle reste inconnue : `amc_pricing` dit pourquoi.
- * @property-read array{status: 'computed'|'not_applicable'|'unknown', reason: string, rule: string|null}|null $amc_pricing L'explication de la part complémentaire, comme sur une facture.
+ * @property-read array{status: 'computed'|'not_applicable'|'unknown', reason: string, rule: string|null, diagnostics?: list<array{code: string, level: 'comment'|'warning'|'blocking'|'assistance', line: string|null, message: string}>, formulas?: list<array{line: string|null, number: string, label: string, parameters: list<array{id: int, label: string, type: 'amount'|'percent'|null, default: int|null}>}>}|null $amc_pricing L'explication de la part complémentaire, comme sur une facture.
  * @property-read int|null $patient_amount_cents Le reste à charge estimé de l'assuré, en centimes.
  * @property-read array<string, string>|null $referential_versions Référentiel => version retenue pour l'estimation.
  * @property-read string|null $claim La facture née du devis, `clm_…`, une fois facturé.
@@ -38,6 +38,7 @@ use Ophelix\OphelixObject;
  * @property-read int|null $invoiced_at
  * @property-read int|null $canceled_at
  * @property-read bool $livemode
+ * @property-read array<string, string> $metadata Vos métadonnées : les paires clé-valeur que vous avez posées, `{}` sans elles.
  * @property-read int|null $created
  * @property-read int|null $updated
  */

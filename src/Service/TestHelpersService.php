@@ -18,14 +18,26 @@ class TestHelpersService extends AbstractService
 
     public readonly \Ophelix\Service\TestHelpers\ClaimsService $claims;
 
+    public readonly \Ophelix\Service\TestHelpers\ComplaintReportsService $complaintReports;
+
+    public readonly \Ophelix\Service\TestHelpers\PayoutsService $payouts;
+
     public readonly \Ophelix\Service\TestHelpers\PriorAgreementsService $priorAgreements;
+
+    public readonly \Ophelix\Service\TestHelpers\ScreeningEnvelopesService $screeningEnvelopes;
+
+    public readonly \Ophelix\Service\TestHelpers\SupportingDocumentBatchesService $supportingDocumentBatches;
 
     public function __construct(Requestor $requestor)
     {
         parent::__construct($requestor);
         $this->batches = new \Ophelix\Service\TestHelpers\BatchesService($requestor);
         $this->claims = new \Ophelix\Service\TestHelpers\ClaimsService($requestor);
+        $this->complaintReports = new \Ophelix\Service\TestHelpers\ComplaintReportsService($requestor);
+        $this->payouts = new \Ophelix\Service\TestHelpers\PayoutsService($requestor);
         $this->priorAgreements = new \Ophelix\Service\TestHelpers\PriorAgreementsService($requestor);
+        $this->screeningEnvelopes = new \Ophelix\Service\TestHelpers\ScreeningEnvelopesService($requestor);
+        $this->supportingDocumentBatches = new \Ophelix\Service\TestHelpers\SupportingDocumentBatchesService($requestor);
     }
 
     /**

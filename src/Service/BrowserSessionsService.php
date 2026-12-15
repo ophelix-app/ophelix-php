@@ -37,11 +37,12 @@ class BrowserSessionsService extends AbstractService
      *
      * À appeler depuis votre serveur, avec votre clé secrète, puis à passer à la page par
      * `client_secret`. La page s'en sert pour piloter un poste, sans jamais voir de clé d'API. Valable
-     * trente minutes, pour une seule origine.
+     * trente minutes, pour une seule origine. `components` ouvre les composants embarqués : chacun ne
+     * voit que ce que la page a lu ou créé, et ce que vous nommez.
      *
      * `POST /v1/browser-sessions`
      *
-     * @param array{origin: string, workstation?: string|null} $params
+     * @param array{origin: string, workstation?: string|null, components?: list<'patient'|'acts'|'claim_summary'|'claim_timeline'|'practitioner_onboarding'|\Ophelix\Enums\BrowserComponent>, practitioner?: string|null, claims?: list<string>} $params
      * @param RequestOptions $opts
      *
      * @return \Ophelix\Resources\BrowserSession

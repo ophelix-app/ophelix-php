@@ -52,6 +52,7 @@ Le parcours complet est dans le [guide de démarrage](https://docs.ophelix.fr/gu
 | Réglage | Par défaut | Sens |
 | --- | --- | --- |
 | `api_version` | celle que la bibliothèque épingle | L'en-tête `Ophelix-Version` |
+| `language` | aucune : l'API répond en français | L'en-tête `Accept-Language`, `fr` ou `en` : la langue des messages d'erreur |
 | `base_url` | `https://api.ophelix.fr` | L'adresse de l'API, sans `/v1` |
 | `max_retries` | `2` | Les reprises après un 429, un 5xx ou une coupure |
 | `timeout` | `60` | Le délai d'une tentative, en secondes, avec le client Guzzle par défaut |
@@ -62,7 +63,7 @@ $ophelix = new OphelixClient($key, ['max_retries' => 4, 'timeout' => 20.0]);
 $ophelix->livemode;   // false pour une clé de test
 ```
 
-Chaque méthode accepte en dernier argument des options d'appel : `idempotency_key`, `api_version`, `max_retries`.
+Chaque méthode accepte en dernier argument des options d'appel : `idempotency_key`, `api_version`, `language`, `max_retries`.
 
 ### Objets
 
